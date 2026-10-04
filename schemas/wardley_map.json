@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindsocket/structured-context/main/schemas/generated/_structured_context_schema_meta.json",
+  "$id": "sctx://wardley-mapping/wardley_map",
+  "title": "Wardley Map Schema",
+  "description": "Validates frontmatter and metadata for Wardley Map nodes: maps, anchors, components, pipelines, notes, annotations, attitudes, and accelerators.",
+  "$metadata": {
+    "imports": ["sctx://wardley-mapping/_wardley"]
+  },
+  "allOf": [{ "$ref": "sctx://wardley-mapping/_wardley" }],
+  "oneOf": [
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/wardley_map" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/anchor" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/component" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/note" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/annotation" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/attitude" },
+    { "$ref": "sctx://wardley-mapping/_wardley#/$defs/accelerator" }
+  ]
+}

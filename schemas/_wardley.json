@@ -1,0 +1,376 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindsocket/structured-context/main/schemas/generated/_structured_context_schema_meta.json",
+  "$id": "sctx://wardley-mapping/_wardley",
+  "title": "Wardley Mapping Partial",
+  "description": "Shared entity definitions, value_chain hierarchy, relationships, and rules for Wardley Maps.",
+  "$metadata": {
+    "hierarchy": {
+      "name": "value_chain",
+      "levels": [
+        "wardley_map",
+        {
+          "type": "anchor",
+          "field": "anchors",
+          "fieldOn": "parent",
+          "multiple": true
+        },
+        {
+          "type": "component",
+          "field": "dependsOn",
+          "fieldOn": "parent",
+          "multiple": true,
+          "selfRef": true
+        }
+      ]
+    },
+    "relationships": [
+      {
+        "parent": "component",
+        "type": "component",
+        "field": "pipelineOf",
+        "fieldOn": "child",
+        "multiple": false
+      },
+      {
+        "parent": "component",
+        "type": "component",
+        "field": "flowsTo",
+        "fieldOn": "parent",
+        "multiple": true
+      }
+    ],
+    "rules": [
+      {
+        "id": "wm-single-map",
+        "category": "validation",
+        "severity": "error",
+        "scope": "global",
+        "description": "A Wardley mapping space must contain exactly one map node",
+        "check": "$count(nodes[resolvedType = 'wardley_map']) = 1"
+      },
+      {
+        "id": "wm-position-missing",
+        "category": "workflow",
+        "severity": "warning",
+        "type": "component",
+        "description": "Components must have explicit visibility and evolution coordinates",
+        "check": "$exists(current.visibility) and $exists(current.evolution)"
+      },
+      {
+        "id": "wm-dependency-below",
+        "category": "coherence",
+        "severity": "warning",
+        "type": "component",
+        "description": "Components should not depend on components higher in the value chain (higher visibility)",
+        "check": "$not($exists(parents)) or $not($exists(current.visibility)) or $count(parents[visibility < $$.current.visibility]) = 0"
+      },
+      {
+        "id": "wm-evolve-forward",
+        "category": "coherence",
+        "severity": "warning",
+        "type": "component",
+        "description": "Evolution must move forward (target evolution greater than current evolution)",
+        "check": "$not($exists(current.evolveTo)) or $not($exists(current.evolution)) or current.evolveTo > current.evolution"
+      },
+      {
+        "id": "wm-pipeline-bounds",
+        "category": "coherence",
+        "severity": "warning",
+        "type": "component",
+        "description": "Pipeline start evolution must be less than or equal to pipeline end evolution",
+        "check": "$not($exists(current.pipeline)) or current.pipeline.evolutionStart <= current.pipeline.evolutionEnd"
+      },
+      {
+        "id": "wm-link-labels-target",
+        "category": "coherence",
+        "severity": "warning",
+        "type": "component",
+        "description": "Link labels should reference valid dependencies in dependsOn",
+        "check": "$not($exists(current.linkLabels)) or $count($keys(current.linkLabels)[$not(\"[[\" & $ & \"]]\" in $$.current.dependsOn)]) = 0"
+      }
+    ]
+  },
+  "$defs": {
+    "wardley_map": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "wardley_map" },
+        "anchors": {
+          "type": "array",
+          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "description": "Top-level user/business anchors of the map"
+        },
+        "style": {
+          "type": "string",
+          "enum": ["wardley", "handwritten", "colour", "dark"],
+          "description": "Visual styling theme of the map"
+        },
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "number" },
+            "height": { "type": "number" }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false,
+          "description": "Plot dimensions"
+        },
+        "evolution": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "Custom 4-stage evolution axis labels (e.g. Genesis, Custom, Product, Commodity)"
+        },
+        "stageBoundaries": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Custom evolution stage boundaries [g->c, c->p, p->u]"
+        },
+        "yAxis": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "bottom": { "type": "string" },
+                "top": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "description": "Y-axis label or configuration"
+        },
+        "annotationsBoxPosition": {
+          "type": "object",
+          "properties": {
+            "visibility": { "type": "number" },
+            "evolution": { "type": "number" }
+          },
+          "required": ["visibility", "evolution"],
+          "additionalProperties": false,
+          "description": "Coordinates of the annotations list container"
+        }
+      },
+      "required": ["type", "title"],
+      "additionalProperties": true
+    },
+    "anchor": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "anchor" },
+        "visibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Y-axis coordinate (0 to 1)"
+        },
+        "evolution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "X-axis maturity coordinate (0 to 1)"
+        },
+        "labelOffset": {
+          "type": "object",
+          "properties": {
+            "dx": { "type": "number" },
+            "dy": { "type": "number" }
+          },
+          "required": ["dx", "dy"],
+          "additionalProperties": false
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "description": "Components this anchor directly depends on"
+        },
+        "linkLabels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Labels keyed by target component title"
+        }
+      },
+      "required": ["type", "title", "visibility", "evolution"],
+      "additionalProperties": true
+    },
+    "component": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "component" },
+        "visibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Y-axis visibility coordinate (0 to 1)"
+        },
+        "evolution": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "X-axis maturity coordinate (0 to 1)"
+        },
+        "labelOffset": {
+          "type": "object",
+          "properties": {
+            "dx": { "type": "number" },
+            "dy": { "type": "number" }
+          },
+          "required": ["dx", "dy"],
+          "additionalProperties": false
+        },
+        "method": {
+          "type": "string",
+          "enum": ["build", "buy", "outsource"],
+          "description": "Sourcing method"
+        },
+        "market": { "type": "boolean" },
+        "ecosystem": { "type": "boolean" },
+        "inertia": { "type": "boolean" },
+        "color": { "type": "string" },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "description": "Dependencies on other components (downstream in value chain)"
+        },
+        "linkLabels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Labels keyed by target component title"
+        },
+        "flowsTo": {
+          "type": "array",
+          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "description": "Flow connections to other components"
+        },
+        "flowDetails": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "value": { "type": "string" },
+              "bidirectional": { "type": "boolean" },
+              "label": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "evolveTo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Target evolution maturity (0 to 1)"
+        },
+        "evolvedName": {
+          "type": "string",
+          "description": "New component label at the evolved position"
+        },
+        "evolveLabelOffset": {
+          "type": "object",
+          "properties": {
+            "dx": { "type": "number" },
+            "dy": { "type": "number" }
+          },
+          "required": ["dx", "dy"],
+          "additionalProperties": false
+        },
+        "pipeline": {
+          "type": "object",
+          "properties": {
+            "evolutionStart": { "type": "number", "minimum": 0, "maximum": 1 },
+            "evolutionEnd": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "required": ["evolutionStart", "evolutionEnd"],
+          "additionalProperties": false,
+          "description": "Pipeline maturity bounds"
+        },
+        "pipelineOf": {
+          "$ref": "sctx://_sctx_base#/$defs/wikilink",
+          "description": "Parent pipeline component"
+        },
+        "submap": { "type": "boolean" },
+        "url": { "type": "string" }
+      },
+      "required": ["type", "title"],
+      "additionalProperties": true
+    },
+    "note": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "note" },
+        "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evolution": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "required": ["type", "title", "visibility", "evolution"],
+      "additionalProperties": true
+    },
+    "annotation": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "annotation" },
+        "number": { "type": "integer" },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
+              "evolution": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "required": ["visibility", "evolution"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["type", "title", "number", "positions"],
+      "additionalProperties": true
+    },
+    "attitude": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "attitude" },
+        "kind": {
+          "type": "string",
+          "enum": ["pioneers", "settlers", "townplanners"]
+        },
+        "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evolution": { "type": "number", "minimum": 0, "maximum": 1 },
+        "corner2": {
+          "type": "object",
+          "properties": {
+            "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
+            "evolution": { "type": "number", "minimum": 0, "maximum": 1 }
+          },
+          "required": ["visibility", "evolution"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["type", "title", "kind", "visibility", "evolution", "corner2"],
+      "additionalProperties": true
+    },
+    "accelerator": {
+      "type": "object",
+      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "properties": {
+        "type": { "const": "accelerator" },
+        "direction": {
+          "type": "string",
+          "enum": ["accelerate", "deaccelerate"]
+        },
+        "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
+        "evolution": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "required": ["type", "title", "direction", "visibility", "evolution"],
+      "additionalProperties": true
+    }
+  }
+}

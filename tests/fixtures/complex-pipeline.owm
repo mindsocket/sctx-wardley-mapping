@@ -1,0 +1,26 @@
+title Streaming Platform
+style wardley
+evolution Genesis->Custom->Product->Commodity
+anchor Viewers [0.95, 0.50]
+anchor Creators [0.95, 0.70]
+component Player [0.80, 0.40]
+component Video Delivery [0.60, 0.50]
+component Transcoding [0.40, 0.30]
+component Compute [0.20, 0.70]
+pipeline Transcoding [0.15, 0.65]
+{
+  component CPU Encoder [0.25]
+  component Hardware Encoder [0.55]
+}
+pipeline Compute [0.50, 0.90]
+{
+  component Bare Metal [0.60]
+  component Cloud VM [0.85]
+}
+Viewers->Player
+Creators->Player
+Player->Video Delivery
+Video Delivery->Transcoding
+Transcoding->Compute
+Video Delivery+'4K Stream'>Player
+note Transcoding is migrating to hardware [0.45, 0.35]

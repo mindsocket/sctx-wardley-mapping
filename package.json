@@ -1,0 +1,39 @@
+{
+  "name": "sctx-wardley-mapping",
+  "version": "0.1.0",
+  "description": "Wardley Mapping plugin for structured-context: OWM parser, serializer, and schemas",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "schemas",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mindsocket/sctx-wardley-mapping"
+  },
+  "sctx": {
+    "schemas": "schemas"
+  },
+  "scripts": {
+    "test": "bun test tests/",
+    "lint": "biome check",
+    "lint:fix": "biome check --write"
+  },
+  "dependencies": {
+    "@miragon/wardley-dsl": "0.5.2",
+    "zod": "^3.23.8 || ^4.0.0"
+  },
+  "peerDependencies": {
+    "structured-context": "*"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.15",
+    "@types/bun": "latest",
+    "structured-context": "file:../structured-context"
+  }
+}
