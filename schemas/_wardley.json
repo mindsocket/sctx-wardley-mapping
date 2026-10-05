@@ -93,12 +93,12 @@
   "$defs": {
     "wardley_map": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "wardley_map" },
         "anchors": {
           "type": "array",
-          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "items": { "$ref": "sctx://core/_sctx_base#/$defs/wikilink" },
           "description": "Top-level user/business anchors of the map"
         },
         "style": {
@@ -161,7 +161,7 @@
     },
     "anchor": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "anchor" },
         "visibility": {
@@ -187,7 +187,7 @@
         },
         "dependsOn": {
           "type": "array",
-          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "items": { "$ref": "sctx://core/_sctx_base#/$defs/wikilink" },
           "description": "Components this anchor directly depends on"
         },
         "linkLabels": {
@@ -201,7 +201,7 @@
     },
     "component": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "component" },
         "visibility": {
@@ -236,7 +236,7 @@
         "color": { "type": "string" },
         "dependsOn": {
           "type": "array",
-          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "items": { "$ref": "sctx://core/_sctx_base#/$defs/wikilink" },
           "description": "Dependencies on other components (downstream in value chain)"
         },
         "linkLabels": {
@@ -246,7 +246,7 @@
         },
         "flowsTo": {
           "type": "array",
-          "items": { "$ref": "sctx://_sctx_base#/$defs/wikilink" },
+          "items": { "$ref": "sctx://core/_sctx_base#/$defs/wikilink" },
           "description": "Flow connections to other components"
         },
         "flowDetails": {
@@ -291,7 +291,7 @@
           "description": "Pipeline maturity bounds"
         },
         "pipelineOf": {
-          "$ref": "sctx://_sctx_base#/$defs/wikilink",
+          "$ref": "sctx://core/_sctx_base#/$defs/wikilink",
           "description": "Parent pipeline component"
         },
         "submap": { "type": "boolean" },
@@ -302,7 +302,7 @@
     },
     "note": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "note" },
         "visibility": { "type": "number", "minimum": 0, "maximum": 1 },
@@ -313,7 +313,7 @@
     },
     "annotation": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "annotation" },
         "number": { "type": "integer" },
@@ -335,7 +335,7 @@
     },
     "attitude": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "attitude" },
         "kind": {
@@ -359,7 +359,7 @@
     },
     "accelerator": {
       "type": "object",
-      "allOf": [{ "$ref": "sctx://_sctx_base#/$defs/baseNodeProps" }],
+      "allOf": [{ "$ref": "sctx://core/_sctx_base#/$defs/baseNodeProps" }],
       "properties": {
         "type": { "const": "accelerator" },
         "direction": {
