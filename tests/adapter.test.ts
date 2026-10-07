@@ -40,9 +40,15 @@ describe('OWM Adapter', () => {
     expect(cup?.schemaData.visibility).toBe(0.79);
     expect(cup?.schemaData.evolution).toBe(0.61);
     expect(cup?.schemaData.labelOffset).toEqual({ dx: 19, dy: -4 });
-    expect(cup?.schemaData.dependsOn).toContain('[[Tea]]');
-    expect(cup?.schemaData.dependsOn).toContain('[[Kettle]]');
-    expect((cup?.schemaData.linkLabels as Record<string, string>)?.Kettle).toBe('boils water');
+    expect(cup?.schemaData.dependsOn).toEqual(['[[Cup]]', '[[Tea]]', '[[Hot Water]]']);
+
+    // Labelled dependency
+    const hotWater = nodeByTitle.get('Hot Water');
+    expect(hotWater?.schemaData.dependsOn).toEqual(['[[Water]]', '[[Kettle]]']);
+    expect((hotWater?.schemaData.linkLabels as Record<string, string>)?.Kettle).toBe('boils water');
+
+    // Market
+    expect(nodeByTitle.get('Tea Merchants')?.schemaData.market).toBe(true);
 
     // Component Kettle with decorators, movement, pipeline
     const kettle = nodeByTitle.get('Kettle');
@@ -52,6 +58,7 @@ describe('OWM Adapter', () => {
     expect(kettle?.schemaData.evolveTo).toBe(0.62);
     expect(kettle?.schemaData.evolvedName).toBe('Electric Kettle');
     expect(kettle?.schemaData.pipeline).toEqual({ evolutionStart: 0.5, evolutionEnd: 0.63 });
+    expect(kettle?.schemaData.dependsOn).toEqual(['[[Power]]']);
 
     // Pipeline children
     const campfire = nodeByTitle.get('Campfire Kettle');
@@ -59,31 +66,32 @@ describe('OWM Adapter', () => {
     expect(campfire?.schemaData.pipelineOf).toBe('[[Kettle]]');
 
     // Submap
-    const website = nodeByTitle.get('Website');
-    expect(website).toBeDefined();
-    expect(website?.schemaData.submap).toBe(true);
-    expect(website?.schemaData.url).toContain('https://onlinewardleymaps.com');
+    const ordering = nodeByTitle.get('Online Ordering');
+    expect(ordering).toBeDefined();
+    expect(ordering?.schemaData.submap).toBe(true);
+    expect(ordering?.schemaData.url).toContain('https://onlinewardleymaps.com');
 
-    // Flow link
-    expect(kettle?.schemaData.flowsTo).toEqual(['[[Power]]']);
-    expect((kettle?.schemaData.flowDetails as Record<string, { value?: string }>)?.Power?.value).toBe('$5');
+    // Flow link, alongside a dependency between the same components
+    expect(ordering?.schemaData.dependsOn).toEqual(['[[Cup of Tea]]', '[[Payments]]']);
+    expect(ordering?.schemaData.flowsTo).toEqual(['[[Payments]]']);
+    expect((ordering?.schemaData.flowDetails as Record<string, { value?: string }>)?.Payments?.value).toBe('$3.50');
 
     // Note & Annotation
     const note1 = nodeByTitle.get('Note 1');
     expect(note1).toBeDefined();
-    expect(note1?.content).toBe('+a generic note appeared');
+    expect(note1?.content).toBe('Buy commodities and build what differentiates');
 
     const anno1 = nodeByTitle.get('Annotation 1');
     expect(anno1).toBeDefined();
     expect(anno1?.schemaData.number).toBe(1);
-    expect(anno1?.content).toContain('Standardising power allows Kettles to evolve faster');
+    expect(anno1?.content).toContain('Standardising power allows kettles to evolve faster');
 
     // Attitude & Accelerator
     const pioneers = nodeByTitle.get('Pioneers 1');
     expect(pioneers).toBeDefined();
     expect(pioneers?.schemaData.kind).toBe('pioneers');
 
-    const accel = nodeByTitle.get('Foo');
+    const accel = nodeByTitle.get('Cheaper Electric Kettles');
     expect(accel).toBeDefined();
     expect(accel?.schemaData.direction).toBe('accelerate');
   });

@@ -87,7 +87,7 @@ describe('OWM Round-Trip', () => {
     }
 
     // Check Components
-    for (const compTitle of ['Cup of Tea', 'Tea', 'Kettle', 'Power']) {
+    for (const compTitle of ['Cup of Tea', 'Tea', 'Hot Water', 'Kettle', 'Power', 'Online Ordering']) {
       const orig = origByTitle.get(compTitle);
       const reparsed = reparsedByTitle.get(compTitle);
       expect(reparsed).toBeDefined();
@@ -113,7 +113,7 @@ describe('OWM Round-Trip', () => {
     expect(campfire?.schemaData.pipelineOf).toBe('[[Kettle]]');
 
     // Flow
-    expect(reparsedKettle?.schemaData.flowsTo).toEqual(['[[Power]]']);
+    expect(reparsedByTitle.get('Online Ordering')?.schemaData.flowsTo).toEqual(['[[Payments]]']);
   });
 
   it('preserves complex pipeline map', async () => {
