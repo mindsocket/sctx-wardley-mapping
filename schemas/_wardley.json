@@ -44,9 +44,9 @@
         "id": "wm-single-map",
         "category": "validation",
         "severity": "error",
-        "scope": "global",
+        "global": true,
         "description": "A Wardley mapping space must contain exactly one map node",
-        "check": "$count(nodes[resolvedType = 'wardley_map']) = 1"
+        "expression": "$count(nodes[resolvedType = 'wardley_map']) = 1"
       },
       {
         "id": "wm-position-missing",
@@ -54,7 +54,7 @@
         "severity": "warning",
         "type": "component",
         "description": "Components must have explicit visibility and evolution coordinates",
-        "check": "$exists(current.visibility) and $exists(current.evolution)"
+        "expression": "$exists(current.visibility) and $exists(current.evolution)"
       },
       {
         "id": "wm-dependency-below",
@@ -62,7 +62,7 @@
         "severity": "warning",
         "type": "component",
         "description": "Components should not depend on components higher in the value chain (higher visibility)",
-        "check": "$not($exists(parents)) or $not($exists(current.visibility)) or $count(parents[visibility < $$.current.visibility]) = 0"
+        "expression": "$not($exists(parents)) or $not($exists(current.visibility)) or $count(parents[visibility < $$.current.visibility]) = 0"
       },
       {
         "id": "wm-evolve-forward",
@@ -70,7 +70,7 @@
         "severity": "warning",
         "type": "component",
         "description": "Evolution must move forward (target evolution greater than current evolution)",
-        "check": "$not($exists(current.evolveTo)) or $not($exists(current.evolution)) or current.evolveTo > current.evolution"
+        "expression": "$not($exists(current.evolveTo)) or $not($exists(current.evolution)) or current.evolveTo > current.evolution"
       },
       {
         "id": "wm-pipeline-bounds",
@@ -78,7 +78,7 @@
         "severity": "warning",
         "type": "component",
         "description": "Pipeline start evolution must be less than or equal to pipeline end evolution",
-        "check": "$not($exists(current.pipeline)) or current.pipeline.evolutionStart <= current.pipeline.evolutionEnd"
+        "expression": "$not($exists(current.pipeline)) or current.pipeline.evolutionStart <= current.pipeline.evolutionEnd"
       },
       {
         "id": "wm-link-labels-target",
@@ -86,7 +86,7 @@
         "severity": "warning",
         "type": "component",
         "description": "Link labels should reference valid dependencies in dependsOn",
-        "check": "$not($exists(current.linkLabels)) or $count($keys(current.linkLabels)[$not(\"[[\" & $ & \"]]\" in $$.current.dependsOn)]) = 0"
+        "expression": "$not($exists(current.linkLabels)) or $count($keys(current.linkLabels)[$not(\"[[\" & $ & \"]]\" in $$.current.dependsOn)]) = 0"
       }
     ]
   },
