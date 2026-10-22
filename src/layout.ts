@@ -95,7 +95,7 @@ export function inferMissingLayout(nodes: BaseNode[]): {
 
     if (modified) {
       issues.push({
-        file: comp.label,
+        file: comp.id,
         severity: 'warning',
         type: 'wm-position-missing',
         message: `Component "${comp.title}" missing explicit coordinates; inferred visibility ${visibility}, evolution ${evolution}`,

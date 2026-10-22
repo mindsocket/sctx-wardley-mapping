@@ -4,6 +4,7 @@ import type { AcceleratorElement, AnnotationElement, AttitudeElement, NoteElemen
 import { parseDSLWithDiagnostics } from '@miragon/wardley-dsl';
 import type { BaseNode, ParseIssue, ParseResult, PluginContext } from 'structured-context/api';
 import { formatWikilink } from 'structured-context/api';
+import type { NodeId } from 'structured-context/types';
 import { inferMissingLayout } from '../layout';
 
 export const DEFAULT_EXTENSIONS = ['.owm', '.wm'];
@@ -160,7 +161,7 @@ export function parseOwmString(
 
   const mapLine = findLineNumber(lines, 'title', mapTitle) ?? 1;
   nodes.push({
-    label: `${filePath}#${mapTitle}`,
+    id: `${filePath}#${mapTitle}` as NodeId,
     title: mapTitle,
     type: 'wardley_map',
     schemaData: mapSchemaData,
@@ -222,7 +223,7 @@ export function parseOwmString(
 
     const line = findLineNumber(lines, 'anchor', anchor.label);
     nodes.push({
-      label: `${filePath}#${anchor.label}`,
+      id: `${filePath}#${anchor.label}` as NodeId,
       title: anchor.label,
       type: 'anchor',
       schemaData,
@@ -306,7 +307,7 @@ export function parseOwmString(
       findLineNumber(lines, 'pipeline', comp.label);
 
     nodes.push({
-      label: `${filePath}#${comp.label}`,
+      id: `${filePath}#${comp.label}` as NodeId,
       title: comp.label,
       type: 'component',
       schemaData,
@@ -336,7 +337,7 @@ export function parseOwmString(
 
       const line = findLineNumber(lines, 'pipeline', p.label);
       nodes.push({
-        label: `${filePath}#${p.label}`,
+        id: `${filePath}#${p.label}` as NodeId,
         title: p.label,
         type: 'component',
         schemaData,
@@ -351,7 +352,7 @@ export function parseOwmString(
     if (!componentsSeen.has(compTitle)) {
       const line = findLineNumber(lines, 'component', compTitle);
       nodes.push({
-        label: `${filePath}#${compTitle}`,
+        id: `${filePath}#${compTitle}` as NodeId,
         title: compTitle,
         type: 'component',
         schemaData: {
@@ -390,7 +391,7 @@ export function parseOwmString(
     const title = `Note ${noteIndex++}`;
     const line = findLineNumber(lines, 'note', note.label.slice(0, 15));
     nodes.push({
-      label: `${filePath}#${title}`,
+      id: `${filePath}#${title}` as NodeId,
       title,
       type: 'note',
       content: note.label,
@@ -413,7 +414,7 @@ export function parseOwmString(
     const textContent = anno.text || anno.label;
     const line = findLineNumber(lines, 'annotation', String(anno.number));
     nodes.push({
-      label: `${filePath}#${title}`,
+      id: `${filePath}#${title}` as NodeId,
       title,
       type: 'annotation',
       content: textContent,
@@ -448,7 +449,7 @@ export function parseOwmString(
     const line = findLineNumber(lines, kind, '');
 
     nodes.push({
-      label: `${filePath}#${title}`,
+      id: `${filePath}#${title}` as NodeId,
       title,
       type: 'attitude',
       schemaData: {
@@ -476,7 +477,7 @@ export function parseOwmString(
       accel.label,
     );
     nodes.push({
-      label: `${filePath}#${accel.label}`,
+      id: `${filePath}#${accel.label}` as NodeId,
       title: accel.label,
       type: 'accelerator',
       schemaData: {
