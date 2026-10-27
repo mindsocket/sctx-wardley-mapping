@@ -12,6 +12,7 @@ Provides schemas, an Online Wardley Maps (OWM) DSL parser, an OWM serializer, la
 - **OWM DSL Parser:** Parses `.owm` / `.wm` files using `@miragon/wardley-dsl`, converting elements and edges into structured-context `BaseNode`s with source line tracking.
 - **OWM Serializer:** Exports any space conforming to the Wardley schema back to standard Online Wardley Maps DSL (`sctx render <space> wardley-mapping.owm`).
 - **Markdown Round-Trip:** Render any `.owm` map to a multi-file Markdown directory (`sctx render <space> markdown.directory --out <dir>`), edit in Obsidian, validate, and render back to equivalent OWM DSL.
+- **Map view:** `sctx-map-view://wardley-mapping/wardley-xy` (`map-views/`) plots a map's components by evolution and visibility, with dependencies as lines, in [structured-context-map-views](https://github.com/mindsocket/structured-context-map-views) hosts.
 - **Layout Inference:** Automatically infers component visibility coordinates based on value-chain depth when coordinates are omitted, with warning diagnostics.
 
 ## Model Mapping
