@@ -4,57 +4,69 @@ title structured-context ecosystem
 style wardley
 evolution Genesis->Custom->Product->Commodity
 
-anchor Content author [0.96, 0.42]
-anchor AI agent [0.96, 0.66]
+anchor Content author [0.97, 0.38]
+anchor AI agent [0.97, 0.68]
 
-component Coherent structured content [0.86, 0.34]
-component Visual maps of content [0.74, 0.26]
-component Validation feedback while editing [0.72, 0.38]
-component Framework schemas [0.62, 0.32]
-component Semantic rules [0.55, 0.14]
-component Schema and rule validation [0.50, 0.40]
-component Map views [0.58, 0.22]
-component Obsidian plugin [0.66, 0.30]
+component Trust my plan hangs together [0.89, 0.28]
+component See how my ideas connect [0.87, 0.42]
+component Know what good content looks like [0.89, 0.56]
+component Check my edits before I hand back [0.86, 0.66]
+
+component Feedback where I write [0.78, 0.30]
+component Describe content structure [0.76, 0.44]
+component Check content against its structure [0.72, 0.52]
+component Judge whether content makes sense [0.70, 0.16]
+
+component Obsidian plugin [0.64, 0.30]
 component Claude Code plugin [0.64, 0.46]
-component Wardley mapping plugin [0.52, 0.18]
-component Agent harness [0.58, 0.58]
+component Map views [0.60, 0.22]
+component Framework schemas [0.60, 0.34]
+component Agent harness [0.56, 0.58]
+component Semantic rules [0.54, 0.14]
+component Schema and rule validation [0.44, 0.40]
+component Wardley mapping plugin [0.48, 0.18]
 component Markdown vault [0.40, 0.78]
 component JSON Schema [0.30, 0.82]
 component Rule expressions [0.32, 0.66]
+component OWM DSL [0.28, 0.48]
 component LLM APIs [0.22, 0.72]
-component OWM DSL [0.30, 0.48]
 component Git [0.12, 0.94]
 component JavaScript runtime [0.10, 0.90]
 
 evolve Semantic rules 0.34
 evolve Map views 0.40
 
-Content author->Coherent structured content
-Content author->Visual maps of content
-AI agent->Coherent structured content
-AI agent->Agent harness
-Coherent structured content->Validation feedback while editing
-Coherent structured content->Framework schemas
-Coherent structured content->Markdown vault
-Visual maps of content->Map views
-Validation feedback while editing->Obsidian plugin
-Validation feedback while editing->Claude Code plugin
+Content author->Trust my plan hangs together
+Content author->See how my ideas connect
+AI agent->Know what good content looks like
+AI agent->Check my edits before I hand back
+Trust my plan hangs together->Feedback where I write
+Trust my plan hangs together->Check content against its structure
+Trust my plan hangs together->Judge whether content makes sense
+See how my ideas connect->Map views
+Know what good content looks like->Describe content structure
+Check my edits before I hand back->Claude Code plugin
+Check my edits before I hand back->Check content against its structure
+Feedback where I write->Obsidian plugin
+Describe content structure->Framework schemas
+Check content against its structure->Schema and rule validation
+Judge whether content makes sense->Semantic rules
 Obsidian plugin->Schema and rule validation
 Obsidian plugin->Map views
 Claude Code plugin->Schema and rule validation
 Claude Code plugin->Agent harness
+Map views->Schema and rule validation
 Framework schemas->Schema and rule validation
-Framework schemas->Semantic rules
 Framework schemas->Wardley mapping plugin
 Wardley mapping plugin->OWM DSL
 Wardley mapping plugin->Schema and rule validation
-Map views->Schema and rule validation
 Semantic rules->LLM APIs
+Agent harness->LLM APIs
 Schema and rule validation->Markdown vault
 Schema and rule validation->JSON Schema
 Schema and rule validation->Rule expressions
 Schema and rule validation->JavaScript runtime
-Agent harness->LLM APIs
 Markdown vault->Git
 
-note Semantic rules move from experiment to repeatable practice as evals mature [0.48, 0.04]
+note Framework schemas are one way to describe structure; the need is what users value [0.80, 0.62]
+note Semantic rules move from experiment to repeatable practice as evals mature [0.46, 0.04]
