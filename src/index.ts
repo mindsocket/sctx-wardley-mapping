@@ -3,7 +3,7 @@ import type { StructuredContextPlugin } from 'structured-context/api';
 import { parseOwm } from './owm/adapter';
 import { renderOwm } from './owm/serializer';
 
-export const wardleyMappingPlugin: StructuredContextPlugin = {
+const wardleyMappingPlugin: StructuredContextPlugin = {
   name: 'sctx-wardley-mapping',
   configSchema: {
     type: 'object',

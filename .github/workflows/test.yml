@@ -1,0 +1,49 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - id: lint
+        run: bun run lint
+        continue-on-error: true
+      - id: typecheck
+        run: bun run typecheck
+        continue-on-error: true
+      - id: hygiene
+        run: bun run check:hygiene
+        continue-on-error: true
+      - name: Fail if any check failed
+        if: steps.lint.outcome == 'failure' || steps.typecheck.outcome == 'failure' || steps.hygiene.outcome == 'failure'
+        env:
+          LINT: ${{ steps.lint.outcome }}
+          TYPECHECK: ${{ steps.typecheck.outcome }}
+          HYGIENE: ${{ steps.hygiene.outcome }}
+        run: |
+          failed=""
+          [ "$LINT" = "failure" ] && failed="$failed lint"
+          [ "$TYPECHECK" = "failure" ] && failed="$failed typecheck"
+          [ "$HYGIENE" = "failure" ] && failed="$failed check:hygiene"
+          echo "::error::Failed checks:$failed"
+          exit 1
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run test

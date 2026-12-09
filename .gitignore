@@ -32,3 +32,8 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# local tooling
+lefthook-local.yml
+.claude/worktrees
+.claude/settings.local.json

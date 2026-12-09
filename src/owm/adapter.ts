@@ -12,7 +12,7 @@ import { formatWikilink } from 'structured-context/api';
 import type { NodeId } from 'structured-context/types';
 import { inferMissingLayout } from '../layout';
 
-export const DEFAULT_EXTENSIONS = ['.owm', '.wm'];
+const DEFAULT_EXTENSIONS = ['.owm', '.wm'];
 
 function findLineNumber(lines: string[], keyword: string, term: string): number | undefined {
   const normTerm = term.trim().toLowerCase();
@@ -23,6 +23,22 @@ function findLineNumber(lines: string[], keyword: string, term: string): number 
     }
   }
   return undefined;
+}
+
+/** Set a component's edge fields, leaving out the empty ones. */
+function assignComponentEdges(
+  schemaData: Record<string, unknown>,
+  edges: {
+    dependsOn: string[];
+    linkLabels: Record<string, string>;
+    flowsTo: string[];
+    flowDetails: Record<string, unknown>;
+  },
+): void {
+  if (edges.dependsOn.length > 0) schemaData.dependsOn = edges.dependsOn;
+  if (Object.keys(edges.linkLabels).length > 0) schemaData.linkLabels = edges.linkLabels;
+  if (edges.flowsTo.length > 0) schemaData.flowsTo = edges.flowsTo;
+  if (Object.keys(edges.flowDetails).length > 0) schemaData.flowDetails = edges.flowDetails;
 }
 
 /**
@@ -45,27 +61,26 @@ export function parseOwmString(
   const recoveredComponents: string[] = [];
   const recoveredEdges: { from: string; to: string; label?: string }[] = [];
 
-  if (map.rawPassthrough) {
-    for (const raw of map.rawPassthrough) {
-      const trimmed = raw.trim();
-      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('#')) {
-        continue;
-      }
-      const compMatch = trimmed.match(/^component\s+([^[(]+)$/i);
-      if (compMatch) {
-        recoveredComponents.push(compMatch[1]!.trim());
-        recoveredLines.add(trimmed);
-        continue;
-      }
-      const linkMatch = trimmed.match(/^([^->+]+)->([^;]+)(?:;\s*(.*))?$/);
-      if (linkMatch) {
-        recoveredEdges.push({
-          from: linkMatch[1]!.trim(),
-          to: linkMatch[2]!.trim(),
-          label: linkMatch[3]?.trim(),
-        });
-        recoveredLines.add(trimmed);
-      }
+  // Lines the DSL parser passed through unparsed, minus blanks and comments.
+  const unparsedLines = (map.rawPassthrough ?? [])
+    .map((raw) => raw.trim())
+    .filter((line) => line && !line.startsWith('//') && !line.startsWith('/*') && !line.startsWith('#'));
+
+  for (const trimmed of unparsedLines) {
+    const compMatch = trimmed.match(/^component\s+([^[(]+)$/i);
+    if (compMatch) {
+      recoveredComponents.push(compMatch[1]!.trim());
+      recoveredLines.add(trimmed);
+      continue;
+    }
+    const linkMatch = trimmed.match(/^([^->+]+)->([^;]+)(?:;\s*(.*))?$/);
+    if (linkMatch) {
+      recoveredEdges.push({
+        from: linkMatch[1]!.trim(),
+        to: linkMatch[2]!.trim(),
+        label: linkMatch[3]?.trim(),
+      });
+      recoveredLines.add(trimmed);
     }
   }
 
@@ -82,24 +97,18 @@ export function parseOwmString(
     });
   }
 
-  // Non-comment lines from rawPassthrough that were not recovered
-  if (map.rawPassthrough) {
-    for (const raw of map.rawPassthrough) {
-      const trimmed = raw.trim();
-      if (!trimmed || trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('#')) {
-        continue;
-      }
-      if (recoveredLines.has(trimmed)) {
-        continue;
-      }
-      if (!diagnostics.some((d) => d.text.trim() === trimmed)) {
-        parseIssues.push({
-          source: { file: filePath },
-          severity: 'warning',
-          type: 'parse',
-          message: `Unrecognized DSL line: "${trimmed}"`,
-        });
-      }
+  // Unparsed lines that were not recovered
+  for (const trimmed of unparsedLines) {
+    if (recoveredLines.has(trimmed)) {
+      continue;
+    }
+    if (!diagnostics.some((d) => d.text.trim() === trimmed)) {
+      parseIssues.push({
+        source: { file: filePath },
+        severity: 'warning',
+        type: 'parse',
+        message: `Unrecognized DSL line: "${trimmed}"`,
+      });
     }
   }
 
@@ -244,7 +253,6 @@ export function parseOwmString(
 
   for (const comp of componentElements) {
     componentsSeen.add(comp.label);
-    const { dependsOn, linkLabels, flowsTo, flowDetails } = getOutgoingEdges(comp.id);
     const schemaData: Record<string, unknown> = {
       type: 'component',
       title: comp.label,
@@ -301,10 +309,7 @@ export function parseOwmString(
       }
     }
 
-    if (dependsOn.length > 0) schemaData.dependsOn = dependsOn;
-    if (Object.keys(linkLabels).length > 0) schemaData.linkLabels = linkLabels;
-    if (flowsTo.length > 0) schemaData.flowsTo = flowsTo;
-    if (Object.keys(flowDetails).length > 0) schemaData.flowDetails = flowDetails;
+    assignComponentEdges(schemaData, getOutgoingEdges(comp.id));
 
     const line =
       findLineNumber(lines, comp.elementType === 'submap' ? 'submap' : 'component', comp.label) ??
@@ -323,7 +328,6 @@ export function parseOwmString(
   // If there are pipeline elements that had no preceding component declaration, create the component node
   for (const p of pipelineElements) {
     if (!componentsSeen.has(p.label)) {
-      const { dependsOn, linkLabels, flowsTo, flowDetails } = getOutgoingEdges(p.id);
       const schemaData: Record<string, unknown> = {
         type: 'component',
         title: p.label,
@@ -334,10 +338,7 @@ export function parseOwmString(
           evolutionEnd: p.evolutionEnd,
         },
       };
-      if (dependsOn.length > 0) schemaData.dependsOn = dependsOn;
-      if (Object.keys(linkLabels).length > 0) schemaData.linkLabels = linkLabels;
-      if (flowsTo.length > 0) schemaData.flowsTo = flowsTo;
-      if (Object.keys(flowDetails).length > 0) schemaData.flowDetails = flowDetails;
+      assignComponentEdges(schemaData, getOutgoingEdges(p.id));
 
       const line = findLineNumber(lines, 'pipeline', p.label);
       nodes.push({

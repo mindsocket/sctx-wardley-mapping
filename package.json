@@ -22,8 +22,13 @@
   },
   "scripts": {
     "test": "bun test tests/",
+    "typecheck": "tsc --noEmit",
     "lint": "biome check",
-    "lint:fix": "biome check --write"
+    "lint:fix": "biome check --write",
+    "check:unused": "knip",
+    "check:duplicates": "jscpd",
+    "check:hygiene": "bun run check:unused && bun run check:duplicates",
+    "prepare": "lefthook install"
   },
   "dependencies": {
     "@miragon/wardley-dsl": "0.10.0",
@@ -36,6 +41,10 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",
     "@types/bun": "latest",
-    "structured-context": "^0.32.0"
+    "jscpd": "^5.4.3",
+    "knip": "^6.54.0",
+    "lefthook": "^2.3.2",
+    "structured-context": "^0.32.0",
+    "typescript": "^7.0.2"
   }
 }
