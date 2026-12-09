@@ -30,6 +30,7 @@ describe('OWM Round-Trip', () => {
       schema: loadedSchema.schema,
       schemaRefRegistry: loadedSchema.schemaRefRegistry,
       schemaValidator: loadedSchema.schemaValidator,
+      views: {},
       configDir: pluginDir,
       pluginConfig: {},
     };
@@ -45,7 +46,7 @@ describe('OWM Round-Trip', () => {
       resolvedParents: [],
       resolvedLinks: [],
     }));
-    const hierarchy = loadedSchema.schema.metadata.hierarchies[0];
+    const hierarchy = loadedSchema.schema.metadata.hierarchy;
     const graph = buildSpaceGraph(spaceNodes, hierarchy);
 
     // 3. Serialize: SpaceGraph -> OWM string
@@ -114,6 +115,11 @@ describe('OWM Round-Trip', () => {
 
     // Flow
     expect(reparsedByTitle.get('Online Ordering')?.schemaData.flowsTo).toEqual(['[[Payments]]']);
+  });
+
+  it('parse hook locates nodes relative to the space root', async () => {
+    const { originalNodes } = await roundTrip('fixtures/tea-shop.owm');
+    expect(new Set(originalNodes.map((n) => n.source?.file))).toEqual(new Set(['tea-shop.owm']));
   });
 
   it('preserves complex pipeline map', async () => {

@@ -134,6 +134,9 @@ Frontend->Backend
     expect(frontend?.schemaData.visibility as number).toBeGreaterThan(backend?.schemaData.visibility as number);
 
     const missingIssues = parseIssues.filter((i) => i.type === 'wm-position-missing');
-    expect(missingIssues.length).toBe(2);
+    expect(missingIssues.map((i) => i.source)).toEqual([
+      { file: 'partial.owm', line: 4 },
+      { file: 'partial.owm', line: 5 },
+    ]);
   });
 });

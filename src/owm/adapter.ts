@@ -1,7 +1,12 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { basename, extname, isAbsolute, relative, resolve } from 'node:path';
-import type { AcceleratorElement, AnnotationElement, AttitudeElement, NoteElement } from '@miragon/wardley-dsl';
+import { basename, extname, isAbsolute, resolve } from 'node:path';
 import { parseDSLWithDiagnostics } from '@miragon/wardley-dsl';
+import type {
+  AcceleratorElement,
+  AnnotationElement,
+  AttitudeElement,
+  NoteElement,
+} from '@miragon/wardley-schema-model';
 import type { BaseNode, ParseIssue, ParseResult, PluginContext } from 'structured-context/api';
 import { formatWikilink } from 'structured-context/api';
 import type { NodeId } from 'structured-context/types';
@@ -70,11 +75,10 @@ export function parseOwmString(
       continue;
     }
     parseIssues.push({
-      file: filePath,
+      source: { file: filePath, line: diag.line },
       severity: 'warning',
       type: 'parse',
       message: diag.message,
-      line: diag.line,
     });
   }
 
@@ -90,7 +94,7 @@ export function parseOwmString(
       }
       if (!diagnostics.some((d) => d.text.trim() === trimmed)) {
         parseIssues.push({
-          file: filePath,
+          source: { file: filePath },
           severity: 'warning',
           type: 'parse',
           message: `Unrecognized DSL line: "${trimmed}"`,
@@ -539,8 +543,8 @@ export async function parseOwm(context: PluginContext): Promise<ParseResult | nu
   }
 
   const content = readFileSync(fileToParse, 'utf8');
-  const relPath = relative(context.configDir, fileToParse);
-  const { nodes, parseIssues, diagnostics } = parseOwmString(content, relPath);
+  // SourceLocation.file is relative to the space root, which for a single-file space is the file itself.
+  const { nodes, parseIssues, diagnostics } = parseOwmString(content, basename(fileToParse));
 
   return {
     nodes,

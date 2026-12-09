@@ -1,3 +1,4 @@
+import { serializeDSL, slug } from '@miragon/wardley-dsl';
 import type {
   AcceleratorDirection,
   AcceleratorElement,
@@ -19,8 +20,7 @@ import type {
   PipelineElement,
   SubmapElement,
   WardleyMap,
-} from '@miragon/wardley-dsl';
-import { serializeDSL, slug } from '@miragon/wardley-dsl';
+} from '@miragon/wardley-schema-model';
 import type { PluginContext, RenderOptions, SpaceGraph } from 'structured-context/api';
 import { wikilinkToTarget } from 'structured-context/api';
 

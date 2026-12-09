@@ -94,12 +94,12 @@ export function inferMissingLayout(nodes: BaseNode[]): {
     }
 
     if (modified) {
+      if (!comp.source) throw new Error(`Component "${comp.title}" has no source location`);
       issues.push({
-        file: comp.id,
+        source: comp.source,
         severity: 'warning',
         type: 'wm-position-missing',
         message: `Component "${comp.title}" missing explicit coordinates; inferred visibility ${visibility}, evolution ${evolution}`,
-        line: comp.source?.line,
       });
     }
   }
