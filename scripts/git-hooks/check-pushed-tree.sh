@@ -29,9 +29,7 @@ if ! git worktree add --detach "$wt" HEAD >/dev/null 2>&1; then
 fi
 
 main_root="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
-modules="$root/node_modules"
-[ -d "$modules" ] || modules="$main_root/node_modules"
-if [ ! -d "$modules" ]; then
+if [ ! -d "$root/node_modules" ] && [ ! -d "$main_root/node_modules" ]; then
   echo "no node_modules found (run bun install); skipping checks"
   exit 0
 fi
@@ -42,6 +40,8 @@ if ! bun install --frozen-lockfile >/dev/null 2>&1; then
   echo "bun install --frozen-lockfile failed; fix dependencies before pushing"
   exit 1
 fi
+modules="$root/node_modules"
+[ -d "$modules" ] || modules="$main_root/node_modules"
 ln -s "$modules" "$wt/node_modules"
 cd "$wt" || exit 1
 

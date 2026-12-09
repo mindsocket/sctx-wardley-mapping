@@ -9,13 +9,13 @@ bun test && bun run typecheck && bun run lint
 bun run check:hygiene     # knip and jscpd: unused code and dependencies, duplicated code
 ```
 
-`bun install` sets up lefthook: pre-commit runs biome and the typecheck, pre-push runs the checks on the pushed commits.
+`bun install` sets up lefthook: pre-commit runs biome and the typecheck, pre-push runs lint, typecheck and tests on the pushed commits.
 
 ## Principles
 
 - **The round trip is the contract.** Parsing OWM and rendering it back keeps every construct the README's model mapping lists. A new construct needs the parser, the serializer, the schema and a round-trip test. A construct the parser can't represent is reported, never dropped.
 - **Use structured-context's terms and types.** Import from `structured-context/api` and `structured-context/types`, and derive types (`Pick`, `Parameters`) instead of restating them. Element types come from `@miragon/wardley-schema-model`; `@miragon/wardley-dsl` does not re-export them.
-- **Follow core's plugin contract.** The peer range in `package.json` names the structured-context versions the plugin works with. When a core release changes the plugin interface, update the code, raise the range and check a real map with `sctx validate`.
+- **Follow structured-context's plugin contract.** The peer range in `package.json` names the structured-context versions the plugin works with. When a structured-context release changes the plugin interface, update the code, raise the range and check a real map with `sctx validate`.
 - **Export only what another module imports.** The plugin's surface is the default export of `src/index.ts`.
 - **Comments say what the code can't.** A reason, a constraint, a trap.
 - **Tests assert the behaviour they name** and prove something no other test does. Derive expected values from the fixture. Don't re-test what the JSON Schema enforces.
@@ -26,7 +26,7 @@ Work and open questions are tracked as GitHub issues on this repo.
 
 ## Trying it locally
 
-structured-context loads the plugin from a plugins folder: `~/.config/structured-context/plugins/` or a project's `.sctx/plugins/`. Symlink this repo there as `sctx-wardley-mapping`, then point a space at an `.owm` file with `"schema": "sctx-wardley-mapping/wardley_map.json"`.
+A space loads the plugin from the plugins folder of the config that defines it: `.sctx/plugins/` beside a project's config, or `~/.config/structured-context/plugins/` for the global config. Symlink this repo there as `sctx-wardley-mapping`. Then point a space at an `.owm` file, with `"schema": "sctx-wardley-mapping/wardley_map.json"` and `"plugins": { "wardley-mapping": {} }`.
 
 ## Releases
 

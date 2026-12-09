@@ -97,7 +97,7 @@ export function parseOwmString(
     });
   }
 
-  // Unparsed lines that were not recovered
+  // Warn on unparsed lines not recovered above, unless a DSL diagnostic already reports them.
   for (const trimmed of unparsedLines) {
     if (recoveredLines.has(trimmed)) {
       continue;

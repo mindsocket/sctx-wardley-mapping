@@ -1,0 +1,16 @@
+{
+  "spaces": [
+    {
+      "name": "structured-context-ecosystem",
+      "path": "structured-context.owm",
+      "schema": "sctx-wardley-mapping/wardley_map.json",
+      "plugins": { "wardley-mapping": {} }
+    },
+    {
+      "name": "tea-shop",
+      "path": "../tests/fixtures/tea-shop.owm",
+      "schema": "sctx-wardley-mapping/wardley_map.json",
+      "plugins": { "wardley-mapping": {} }
+    }
+  ]
+}
