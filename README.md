@@ -15,6 +15,10 @@ Provides schemas, an Online Wardley Maps (OWM) DSL parser, an OWM serializer, la
 - **Map view:** `sctx-map-view://wardley-mapping/wardley-xy` (`map-views/`) plots a map's components by evolution and visibility, with dependencies as lines, in [structured-context-map-views](https://github.com/mindsocket/structured-context-map-views) hosts.
 - **Layout Inference:** Automatically infers component visibility coordinates based on value-chain depth when coordinates are omitted, with warning diagnostics.
 
+## Example
+
+[`examples/structured-context.owm`](examples/structured-context.owm) maps the structured-context projects and what they build on. Configure it as a space to try validation, rendering and the map view on a realistic map.
+
 ## Model Mapping
 
 | OWM construct | structured-context representation |

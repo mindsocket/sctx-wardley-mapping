@@ -1,0 +1,60 @@
+title structured-context ecosystem
+// The open-source structured-context projects and what they build on, from the perspective of
+// people and AI agents who keep strategy and knowledge content in markdown.
+style wardley
+evolution Genesis->Custom->Product->Commodity
+
+anchor Content author [0.96, 0.42]
+anchor AI agent [0.96, 0.66]
+
+component Coherent structured content [0.86, 0.34]
+component Visual maps of content [0.74, 0.26]
+component Validation feedback while editing [0.72, 0.38]
+component Framework schemas [0.62, 0.32]
+component Semantic rules [0.55, 0.14]
+component Schema and rule validation [0.50, 0.40]
+component Map views [0.58, 0.22]
+component Obsidian plugin [0.66, 0.30]
+component Claude Code plugin [0.64, 0.46]
+component Wardley mapping plugin [0.52, 0.18]
+component Agent harness [0.58, 0.58]
+component Markdown vault [0.40, 0.78]
+component JSON Schema [0.30, 0.82]
+component Rule expressions [0.32, 0.66]
+component LLM APIs [0.22, 0.72]
+component OWM DSL [0.30, 0.48]
+component Git [0.12, 0.94]
+component JavaScript runtime [0.10, 0.90]
+
+evolve Semantic rules 0.34
+evolve Map views 0.40
+
+Content author->Coherent structured content
+Content author->Visual maps of content
+AI agent->Coherent structured content
+AI agent->Agent harness
+Coherent structured content->Validation feedback while editing
+Coherent structured content->Framework schemas
+Coherent structured content->Markdown vault
+Visual maps of content->Map views
+Validation feedback while editing->Obsidian plugin
+Validation feedback while editing->Claude Code plugin
+Obsidian plugin->Schema and rule validation
+Obsidian plugin->Map views
+Claude Code plugin->Schema and rule validation
+Claude Code plugin->Agent harness
+Framework schemas->Schema and rule validation
+Framework schemas->Semantic rules
+Framework schemas->Wardley mapping plugin
+Wardley mapping plugin->OWM DSL
+Wardley mapping plugin->Schema and rule validation
+Map views->Schema and rule validation
+Semantic rules->LLM APIs
+Schema and rule validation->Markdown vault
+Schema and rule validation->JSON Schema
+Schema and rule validation->Rule expressions
+Schema and rule validation->JavaScript runtime
+Agent harness->LLM APIs
+Markdown vault->Git
+
+note Semantic rules move from experiment to repeatable practice as evals mature [0.48, 0.04]
