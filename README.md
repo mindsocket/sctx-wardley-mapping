@@ -17,7 +17,7 @@ Provides schemas, an Online Wardley Maps (OWM) DSL parser, an OWM serializer, la
 
 ## Example
 
-[`examples/structured-context.owm`](examples/structured-context.owm) maps the structured-context projects and what they build on. `examples/` is a ready config with this map and the tea shop map as spaces, loading the plugin from this checkout. Run `sctx validate structured-context-ecosystem` from there, or point a map views host such as the navigator at `examples/.sctx.json`.
+[`examples/structured-context.owm`](examples/structured-context.owm) maps the structured-context projects and what they build on. `examples/` is a ready config with this map and the tea shop map as spaces, loading the plugin from this checkout. Run `sctx validate structured-context-ecosystem` from there, or point a map views host such as the navigator at `examples/.sctx/config.json`.
 
 ## Model Mapping
 
