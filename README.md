@@ -17,7 +17,7 @@ Provides schemas, an Online Wardley Maps (OWM) DSL parser, an OWM serializer, la
 
 ## Example
 
-[`examples/structured-context.owm`](examples/structured-context.owm) maps the structured-context projects and what they build on. Configure it as a space to try validation, rendering and the map view on a realistic map.
+[`examples/structured-context.owm`](examples/structured-context.owm) maps the structured-context projects and what they build on. Configure it as a space (see [Configuration](#configuration)) to try validation, rendering and the map view on a realistic map.
 
 ## Model Mapping
 

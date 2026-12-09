@@ -543,7 +543,7 @@ export async function parseOwm(context: PluginContext): Promise<ParseResult | nu
   }
 
   const content = readFileSync(fileToParse, 'utf8');
-  // SourceLocation.file is relative to the space root, which for a single-file space is the file itself.
+  // SourceLocation.file is relative to the space, so a single-file space's only source is its file name.
   const { nodes, parseIssues, diagnostics } = parseOwmString(content, basename(fileToParse));
 
   return {
