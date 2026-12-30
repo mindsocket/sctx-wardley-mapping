@@ -31,20 +31,20 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "@miragon/wardley-dsl": "0.10.0",
-    "@miragon/wardley-schema-model": "0.6.1",
+    "@miragon/wardley-dsl": "0.12.0",
+    "@miragon/wardley-schema-model": "0.7.0",
     "zod": "^4.6.7"
   },
   "peerDependencies": {
     "structured-context": ">=0.32.0 <1.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.12",
     "@types/bun": "latest",
-    "jscpd": "^5.4.3",
-    "knip": "^6.54.0",
-    "lefthook": "^2.3.2",
-    "structured-context": "^0.32.0",
-    "typescript": "^7.0.2"
+    "jscpd": "^5.4.4",
+    "knip": "^6.57.0",
+    "lefthook": "^2.3.3",
+    "structured-context": "^0.34.1",
+    "typescript": "^7.1.2"
   }
 }
